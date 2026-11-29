@@ -1,0 +1,25 @@
+{
+    "_presetLabel": "04 · Missing / Illegible Docs (Pending)",
+    "_presetDescription": "Clean identity, valid US EIN, and matching bank name, but missing bank proof and truncated/illegible W-9.",
+    "payload": {
+      "vendorId": "VND-1004",
+      "legalName": "Summit Analytics Corp",
+      "dbaName": "Summit AI",
+      "country": "US",
+      "address": "500 Congress Ave, Suite 1400, Austin, TX 78701, United States",
+      "contactName": "David Chen",
+      "contactEmail": "ap@summitanalytics.io",
+      "expectedMonthlySpend": 9500,
+      "taxId": "84-2910456",
+      "taxDocProvided": true,
+      "taxDocText": "IRS Form W-9 [ILLEGIBLE] ... scan cut off",
+      "bankAccountHolder": "Summit Analytics Corp",
+      "bankName": "JPMorgan Chase Bank",
+      "accountNumberLast4": "3319",
+      "routingOrIfsc": "021000021",
+      "bankProofProvided": false,
+      "bankProofText": "",
+      "complianceDocProvided": true,
+      "complianceDocText": "SOC 2 Type II summary report attached."
+    }
+  }

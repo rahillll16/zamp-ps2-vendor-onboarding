@@ -1,0 +1,545 @@
+[
+  {
+    "runId": "RUN-CF847A00",
+    "createdAt": "2026-11-29T17:49:29.190Z",
+    "updatedAt": "2026-11-29T17:49:29.190Z",
+    "submission": {
+      "vendorId": "VND-1004",
+      "legalName": "Summit Analytics Corp",
+      "dbaName": "Summit AI",
+      "country": "US",
+      "address": "500 Congress Ave, Suite 1400, Austin, TX 78701, United States",
+      "contactName": "David Chen",
+      "contactEmail": "ap@summitanalytics.io",
+      "expectedMonthlySpend": 9500,
+      "taxId": "84-2910456",
+      "taxDocProvided": true,
+      "taxDocText": "IRS Form W-9 [ILLEGIBLE] ... scan cut off",
+      "bankAccountHolder": "Summit Analytics Corp",
+      "bankName": "JPMorgan Chase Bank",
+      "accountNumberLast4": "3319",
+      "routingOrIfsc": "021000021",
+      "bankProofProvided": false,
+      "bankProofText": "",
+      "complianceDocProvided": true,
+      "complianceDocText": "SOC 2 Type II summary report attached."
+    },
+    "decision": "PENDING",
+    "effectiveDecision": "PENDING",
+    "riskLevel": "MEDIUM",
+    "riskScore": 60,
+    "totalDurationMs": 3548,
+    "stages": [
+      {
+        "stageNumber": 1,
+        "name": "Ingestion & Completeness Check",
+        "status": "WARN",
+        "durationMs": 1,
+        "summary": "Mandatory fields present, but one or more supporting documents are missing or illegible.",
+        "checks": [
+          {
+            "id": "required_fields",
+            "label": "Required Form Fields",
+            "status": "PASS",
+            "message": "All mandatory vendor, tax, banking, and contact fields are present."
+          },
+          {
+            "id": "contact_email_format",
+            "label": "Contact Email Format",
+            "status": "PASS",
+            "field": "contactEmail",
+            "message": "Valid contact email (ap@summitanalytics.io)."
+          },
+          {
+            "id": "tax_doc_presence",
+            "label": "Tax Registration Document",
+            "status": "WARN",
+            "field": "taxDocText",
+            "message": "Tax document was attached, but extracted text is truncated, empty, or illegible."
+          },
+          {
+            "id": "bank_proof_presence",
+            "label": "Bank Account Proof",
+            "status": "WARN",
+            "field": "bankProofProvided",
+            "message": "Bank proof (voided check / cancelled cheque / bank letter) is missing."
+          }
+        ]
+      },
+      {
+        "stageNumber": 2,
+        "name": "Deterministic Format & Cross-Field Rules",
+        "status": "WARN",
+        "durationMs": 1,
+        "summary": "Minor format or document cross-check discrepancies flagged for review.",
+        "checks": [
+          {
+            "id": "tax_id_format",
+            "label": "Tax ID Format & Jurisdiction",
+            "status": "PASS",
+            "field": "taxId",
+            "message": "Valid US EIN format for declared country US.",
+            "details": {
+              "matchedType": "US EIN",
+              "country": "US"
+            }
+          },
+          {
+            "id": "tax_doc_cross_check",
+            "label": "Tax Document Cross-Check",
+            "status": "WARN",
+            "field": "taxDocText",
+            "message": "Submitted Tax ID (84-2910456) was not found verbatim in the attached tax document."
+          },
+          {
+            "id": "bank_beneficiary_match",
+            "label": "Bank Beneficiary Match",
+            "status": "PASS",
+            "field": "bankAccountHolder",
+            "message": "Bank holder \"Summit Analytics Corp\" matches Legal Name (similarity: 100%).",
+            "details": {
+              "bestScore": 1,
+              "legalScore": 1,
+              "dbaScore": 0.47,
+              "matchedAgainst": "Legal Name"
+            }
+          }
+        ]
+      },
+      {
+        "stageNumber": 3,
+        "name": "AI Risk & Credibility Synthesis",
+        "status": "WARN",
+        "durationMs": 3548,
+        "summary": "The submission has some gaps that need to be addressed, including an illegible tax document and the absence of bank proof. While the tax ID format is valid and the bank account holder matches the legal name, the missing documentation raises concerns that require clarification.",
+        "checks": [
+          {
+            "id": "llm_risk_verdict",
+            "label": "Risk Verdict (openai:gpt-4o-mini)",
+            "status": "WARN",
+            "message": "Decision: PENDING | Risk: MEDIUM (60/100)",
+            "details": {
+              "anomalies": [
+                "Illegible tax document",
+                "Missing bank proof"
+              ],
+              "missingOrUnclearItems": [
+                "Legible tax document",
+                "Bank account proof (voided check / cancelled cheque / bank letter)"
+              ],
+              "usedFallback": false
+            }
+          }
+        ],
+        "metadata": {
+          "provider": "openai:gpt-4o-mini",
+          "usedFallback": false,
+          "riskScore": 60
+        }
+      },
+      {
+        "stageNumber": 4,
+        "name": "Action & Communication Generation",
+        "status": "PASS",
+        "durationMs": 1,
+        "summary": "Generated VENDOR FOLLOW UP: \"Action Required: Complete Onboarding for Summit Analytics Corp\".",
+        "checks": [
+          {
+            "id": "artifact_generated",
+            "label": "Downstream Output Artifact",
+            "status": "PASS",
+            "message": "Prepared VENDOR_FOLLOW_UP ready for operations execution."
+          }
+        ]
+      }
+    ],
+    "llmAnalysis": {
+      "riskLevel": "MEDIUM",
+      "riskScore": 60,
+      "recommendedDecision": "PENDING",
+      "reasoning": "The submission has some gaps that need to be addressed, including an illegible tax document and the absence of bank proof. While the tax ID format is valid and the bank account holder matches the legal name, the missing documentation raises concerns that require clarification.",
+      "anomalies": [
+        "Illegible tax document",
+        "Missing bank proof"
+      ],
+      "missingOrUnclearItems": [
+        "Legible tax document",
+        "Bank account proof (voided check / cancelled cheque / bank letter)"
+      ],
+      "usedFallback": false,
+      "provider": "openai:gpt-4o-mini"
+    },
+    "artifact": {
+      "type": "VENDOR_FOLLOW_UP",
+      "subject": "Action Required: Complete Onboarding for Summit Analytics Corp",
+      "body": "Hi David Chen,\n\nThank you for submitting your vendor onboarding details for Summit Analytics Corp. Before we can activate your account for payouts, we need quick clarification on the following item(s):\n\n1. Legible tax document\n2. Bank account proof (voided check / cancelled cheque / bank letter)\n\nPlease reply directly to this email with the updated information or clear PDF/scan copies. Once verified, we will complete your onboarding within 1 business day.\n\nBest regards,\nVendor Operations Team",
+      "actionItems": [
+        "Legible tax document",
+        "Bank account proof (voided check / cancelled cheque / bank letter)"
+      ]
+    }
+  },
+  {
+    "runId": "RUN-24B60F9B",
+    "createdAt": "2026-11-29T17:46:57.557Z",
+    "updatedAt": "2026-11-29T17:46:57.557Z",
+    "submission": {
+      "vendorId": "VND-1001",
+      "legalName": "CloudScale India Private Limited",
+      "dbaName": "CloudScale",
+      "country": "IN",
+      "address": "4th Floor, Prestige Tech Park, Outer Ring Road, Bengaluru, Karnataka 560103, India",
+      "contactName": "Rohan Mehta",
+      "contactEmail": "finance@cloudscale.in",
+      "expectedMonthlySpend": 18500,
+      "taxId": "29AABCU9603R1ZM",
+      "taxDocProvided": true,
+      "taxDocText": "GOVERNMENT OF INDIA - GST REGISTRATION CERTIFICATE\nLegal Name: CloudScale India Private Limited\nTrade Name: CloudScale\nGSTIN: 29AABCU9603R1ZM\nState: Karnataka (29)\nStatus: Active | Verified Registration.",
+      "bankAccountHolder": "CloudScale India Pvt Ltd",
+      "bankName": "HDFC Bank",
+      "accountNumberLast4": "7742",
+      "routingOrIfsc": "HDFC0000240",
+      "bankProofProvided": true,
+      "bankProofText": "HDFC BANK LIMITED - ACCOUNT CONFIRMATION LETTER\nThis is to certify that CloudScale India Pvt Ltd holds an active Corporate Current Account ending in 7742.\nIFSC Code: HDFC0000240 | Branch: Koramangala, Bengaluru.",
+      "complianceDocProvided": true,
+      "complianceDocText": "Signed Master Services Agreement & Anti-Bribery Compliance Declaration on file."
+    },
+    "decision": "APPROVED",
+    "effectiveDecision": "APPROVED",
+    "riskLevel": "LOW",
+    "riskScore": 10,
+    "totalDurationMs": 2166,
+    "stages": [
+      {
+        "stageNumber": 1,
+        "name": "Ingestion & Completeness Check",
+        "status": "PASS",
+        "durationMs": 1,
+        "summary": "Submission is complete with all mandatory fields and readable proof documents.",
+        "checks": [
+          {
+            "id": "required_fields",
+            "label": "Required Form Fields",
+            "status": "PASS",
+            "message": "All mandatory vendor, tax, banking, and contact fields are present."
+          },
+          {
+            "id": "contact_email_format",
+            "label": "Contact Email Format",
+            "status": "PASS",
+            "field": "contactEmail",
+            "message": "Valid contact email (finance@cloudscale.in)."
+          },
+          {
+            "id": "tax_doc_presence",
+            "label": "Tax Registration Document",
+            "status": "PASS",
+            "field": "taxDocProvided",
+            "message": "Tax registration document provided and readable."
+          },
+          {
+            "id": "bank_proof_presence",
+            "label": "Bank Account Proof",
+            "status": "PASS",
+            "field": "bankProofProvided",
+            "message": "Bank account verification letter/proof provided and readable."
+          }
+        ]
+      },
+      {
+        "stageNumber": 2,
+        "name": "Deterministic Format & Cross-Field Rules",
+        "status": "PASS",
+        "durationMs": 1,
+        "summary": "Tax jurisdiction format, beneficiary name similarity, and document cross-checks all passed.",
+        "checks": [
+          {
+            "id": "tax_id_format",
+            "label": "Tax ID Format & Jurisdiction",
+            "status": "PASS",
+            "field": "taxId",
+            "message": "Valid India GSTIN format for declared country IN.",
+            "details": {
+              "matchedType": "India GSTIN",
+              "country": "IN"
+            }
+          },
+          {
+            "id": "tax_doc_cross_check",
+            "label": "Tax Document Cross-Check",
+            "status": "PASS",
+            "field": "taxDocText",
+            "message": "Submitted Tax ID (29AABCU9603R1ZM) confirmed in attached tax document."
+          },
+          {
+            "id": "bank_beneficiary_match",
+            "label": "Bank Beneficiary Match",
+            "status": "PASS",
+            "field": "bankAccountHolder",
+            "message": "Bank holder \"CloudScale India Pvt Ltd\" matches Legal Name (similarity: 100%).",
+            "details": {
+              "bestScore": 1,
+              "legalScore": 1,
+              "dbaScore": 0.57,
+              "matchedAgainst": "Legal Name"
+            }
+          },
+          {
+            "id": "bank_doc_cross_check",
+            "label": "Bank Letter Cross-Check",
+            "status": "PASS",
+            "field": "bankProofText",
+            "message": "Bank proof document matches submitted account holder and account digits."
+          }
+        ]
+      },
+      {
+        "stageNumber": 3,
+        "name": "AI Risk & Credibility Synthesis",
+        "status": "PASS",
+        "durationMs": 2165,
+        "summary": "All mandatory fields are present and readable, with valid tax ID and bank account holder matching the legal entity. No high-risk anomalies or contradictions were detected in the submission.",
+        "checks": [
+          {
+            "id": "llm_risk_verdict",
+            "label": "Risk Verdict (openai:gpt-4o-mini)",
+            "status": "PASS",
+            "message": "Decision: APPROVED | Risk: LOW (10/100)",
+            "details": {
+              "anomalies": [],
+              "missingOrUnclearItems": [],
+              "usedFallback": false
+            }
+          }
+        ],
+        "metadata": {
+          "provider": "openai:gpt-4o-mini",
+          "usedFallback": false,
+          "riskScore": 10
+        }
+      },
+      {
+        "stageNumber": 4,
+        "name": "Action & Communication Generation",
+        "status": "PASS",
+        "durationMs": 1,
+        "summary": "Generated ERP CLEARANCE: \"Onboarding Approved: CloudScale India Private Limited (VND-1001)\".",
+        "checks": [
+          {
+            "id": "artifact_generated",
+            "label": "Downstream Output Artifact",
+            "status": "PASS",
+            "message": "Prepared ERP_CLEARANCE ready for operations execution."
+          }
+        ]
+      }
+    ],
+    "llmAnalysis": {
+      "riskLevel": "LOW",
+      "riskScore": 10,
+      "recommendedDecision": "APPROVED",
+      "reasoning": "All mandatory fields are present and readable, with valid tax ID and bank account holder matching the legal entity. No high-risk anomalies or contradictions were detected in the submission.",
+      "anomalies": [],
+      "missingOrUnclearItems": [],
+      "usedFallback": false,
+      "provider": "openai:gpt-4o-mini"
+    },
+    "artifact": {
+      "type": "ERP_CLEARANCE",
+      "subject": "Onboarding Approved: CloudScale India Private Limited (VND-1001)",
+      "body": "Hi Rohan Mehta,\n\nWe are pleased to confirm that CloudScale India Private Limited has passed all compliance, tax, and banking verification checks and is now approved in our Vendor Master.\n\nVendor ID: VND-1001\nTax ID (IN): 29AABCU9603R1ZM\nVerified Payout Beneficiary: CloudScale India Pvt Ltd (Account ending 7742)\n\nYour account is now active for invoicing and scheduled payouts.\n\nBest regards,\nVendor Operations & Procurement Team",
+      "erpPayload": {
+        "erpAction": "CREATE_VENDOR_MASTER",
+        "vendorId": "VND-1001",
+        "legalName": "CloudScale India Private Limited",
+        "dbaName": "CloudScale",
+        "country": "IN",
+        "taxId": "29AABCU9603R1ZM",
+        "beneficiaryName": "CloudScale India Pvt Ltd",
+        "bankName": "HDFC Bank",
+        "routingOrIfsc": "HDFC0000240",
+        "accountLast4": "7742",
+        "payoutStatus": "ACTIVE",
+        "approvedAt": "2026-11-29T17:46:57.557Z"
+      }
+    }
+  },
+  {
+    "runId": "RUN-7305B8FE",
+    "createdAt": "2026-11-29T17:46:34.851Z",
+    "updatedAt": "2026-11-29T17:46:34.851Z",
+    "submission": {
+      "vendorId": "VND-1002",
+      "legalName": "NovaTech Solutions Pvt Ltd",
+      "dbaName": "",
+      "country": "IN",
+      "address": "Plot 42, Hitech City, Madhapur, Hyderabad, Telangana 500081, India",
+      "contactName": "Vikram Rao",
+      "contactEmail": "billing@novatechsolutions.in",
+      "expectedMonthlySpend": 42000,
+      "taxId": "36AABCN8841K1Z5",
+      "taxDocProvided": true,
+      "taxDocText": "GOVERNMENT OF INDIA - GST REGISTRATION CERTIFICATE\nLegal Name: NovaTech Solutions Pvt Ltd\nGSTIN: 36AABCN8841K1Z5\nState: Telangana (36)\nStatus: Active.",
+      "bankAccountHolder": "Apex Global Trading LLC",
+      "bankName": "ICICI Bank",
+      "accountNumberLast4": "9910",
+      "routingOrIfsc": "ICIC0000041",
+      "bankProofProvided": true,
+      "bankProofText": "ICICI BANK - ACCOUNT VERIFICATION\nAccount Holder: Apex Global Trading LLC\nAccount Number Ending: 9910 | IFSC: ICIC0000041\nNote: Account registered under Apex Global Trading LLC; no reference to NovaTech Solutions.",
+      "complianceDocProvided": false,
+      "complianceDocText": ""
+    },
+    "decision": "REJECTED",
+    "effectiveDecision": "REJECTED",
+    "riskLevel": "HIGH",
+    "riskScore": 85,
+    "totalDurationMs": 3893,
+    "stages": [
+      {
+        "stageNumber": 1,
+        "name": "Ingestion & Completeness Check",
+        "status": "PASS",
+        "durationMs": 1,
+        "summary": "Submission is complete with all mandatory fields and readable proof documents.",
+        "checks": [
+          {
+            "id": "required_fields",
+            "label": "Required Form Fields",
+            "status": "PASS",
+            "message": "All mandatory vendor, tax, banking, and contact fields are present."
+          },
+          {
+            "id": "contact_email_format",
+            "label": "Contact Email Format",
+            "status": "PASS",
+            "field": "contactEmail",
+            "message": "Valid contact email (billing@novatechsolutions.in)."
+          },
+          {
+            "id": "tax_doc_presence",
+            "label": "Tax Registration Document",
+            "status": "PASS",
+            "field": "taxDocProvided",
+            "message": "Tax registration document provided and readable."
+          },
+          {
+            "id": "bank_proof_presence",
+            "label": "Bank Account Proof",
+            "status": "PASS",
+            "field": "bankProofProvided",
+            "message": "Bank account verification letter/proof provided and readable."
+          }
+        ]
+      },
+      {
+        "stageNumber": 2,
+        "name": "Deterministic Format & Cross-Field Rules",
+        "status": "FAIL",
+        "durationMs": 2,
+        "summary": "Critical deterministic rule failure detected (tax jurisdiction or third-party bank mismatch).",
+        "checks": [
+          {
+            "id": "tax_id_format",
+            "label": "Tax ID Format & Jurisdiction",
+            "status": "PASS",
+            "field": "taxId",
+            "message": "Valid India GSTIN format for declared country IN.",
+            "details": {
+              "matchedType": "India GSTIN",
+              "country": "IN"
+            }
+          },
+          {
+            "id": "tax_doc_cross_check",
+            "label": "Tax Document Cross-Check",
+            "status": "PASS",
+            "field": "taxDocText",
+            "message": "Submitted Tax ID (36AABCN8841K1Z5) confirmed in attached tax document."
+          },
+          {
+            "id": "bank_beneficiary_match",
+            "label": "Bank Beneficiary Match",
+            "status": "FAIL",
+            "field": "bankAccountHolder",
+            "message": "Severe beneficiary mismatch (9% similarity): Bank holder \"Apex Global Trading LLC\" does not match legal entity \"NovaTech Solutions Pvt Ltd\". Possible unauthorized third-party payee.",
+            "details": {
+              "bestScore": 0.09,
+              "legalScore": 0.09,
+              "dbaScore": 0,
+              "isThirdPartyRisk": true
+            }
+          },
+          {
+            "id": "bank_doc_cross_check",
+            "label": "Bank Letter Cross-Check",
+            "status": "PASS",
+            "field": "bankProofText",
+            "message": "Bank proof document matches submitted account holder and account digits."
+          }
+        ]
+      },
+      {
+        "stageNumber": 3,
+        "name": "AI Risk & Credibility Synthesis",
+        "status": "FAIL",
+        "durationMs": 3890,
+        "summary": "The vendor submission has a severe beneficiary mismatch, as the bank account holder 'Apex Global Trading LLC' does not match the legal entity 'NovaTech Solutions Pvt Ltd'. This raises significant concerns about potential unauthorized third-party payments, which is a breach of policy.",
+        "checks": [
+          {
+            "id": "llm_risk_verdict",
+            "label": "Risk Verdict (openai:gpt-4o-mini)",
+            "status": "FAIL",
+            "message": "Decision: REJECTED | Risk: HIGH (85/100)",
+            "details": {
+              "anomalies": [
+                "Severe beneficiary mismatch between bank account holder and legal entity."
+              ],
+              "missingOrUnclearItems": [],
+              "usedFallback": false
+            }
+          }
+        ],
+        "metadata": {
+          "provider": "openai:gpt-4o-mini",
+          "usedFallback": false,
+          "riskScore": 85
+        }
+      },
+      {
+        "stageNumber": 4,
+        "name": "Action & Communication Generation",
+        "status": "PASS",
+        "durationMs": 1,
+        "summary": "Generated REJECTION NOTICE: \"Compliance Hold / Onboarding Rejected: NovaTech Solutions Pvt Ltd\".",
+        "checks": [
+          {
+            "id": "artifact_generated",
+            "label": "Downstream Output Artifact",
+            "status": "PASS",
+            "message": "Prepared REJECTION_NOTICE ready for operations execution."
+          }
+        ]
+      }
+    ],
+    "llmAnalysis": {
+      "riskLevel": "HIGH",
+      "riskScore": 85,
+      "recommendedDecision": "REJECTED",
+      "reasoning": "The vendor submission has a severe beneficiary mismatch, as the bank account holder 'Apex Global Trading LLC' does not match the legal entity 'NovaTech Solutions Pvt Ltd'. This raises significant concerns about potential unauthorized third-party payments, which is a breach of policy.",
+      "anomalies": [
+        "Severe beneficiary mismatch between bank account holder and legal entity."
+      ],
+      "missingOrUnclearItems": [],
+      "usedFallback": false,
+      "provider": "openai:gpt-4o-mini"
+    },
+    "artifact": {
+      "type": "REJECTION_NOTICE",
+      "subject": "Compliance Hold / Onboarding Rejected: NovaTech Solutions Pvt Ltd",
+      "body": "Hi Vikram Rao,\n\nWe are unable to approve the vendor onboarding request for NovaTech Solutions Pvt Ltd at this time. Payout activation has been halted due to the following compliance/risk findings:\n\n1. Severe beneficiary mismatch between bank account holder and legal entity.\n\nAudit Summary: The vendor submission has a severe beneficiary mismatch, as the bank account holder 'Apex Global Trading LLC' does not match the legal entity 'NovaTech Solutions Pvt Ltd'. This raises significant concerns about potential unauthorized third-party payments, which is a breach of policy.\n\nIf you believe this was triggered in error, please submit a fresh onboarding packet with official legal authorization and matching bank documentation through our procurement portal.\n\nRegards,\nRisk & Vendor Compliance Team",
+      "actionItems": [
+        "Severe beneficiary mismatch between bank account holder and legal entity."
+      ]
+    }
+  }
+]

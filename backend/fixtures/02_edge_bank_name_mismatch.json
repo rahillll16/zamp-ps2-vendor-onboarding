@@ -1,0 +1,25 @@
+{
+    "_presetLabel": "02 · Bank Mismatch (Rejected)",
+    "_presetDescription": "Unrelated third-party bank account holder with no authorization letter — triggers high-risk payment diversion block.",
+    "payload": {
+      "vendorId": "VND-1002",
+      "legalName": "NovaTech Solutions Pvt Ltd",
+      "dbaName": "",
+      "country": "IN",
+      "address": "Plot 42, Hitech City, Madhapur, Hyderabad, Telangana 500081, India",
+      "contactName": "Vikram Rao",
+      "contactEmail": "billing@novatechsolutions.in",
+      "expectedMonthlySpend": 42000,
+      "taxId": "36AABCN8841K1Z5",
+      "taxDocProvided": true,
+      "taxDocText": "GOVERNMENT OF INDIA - GST REGISTRATION CERTIFICATE\nLegal Name: NovaTech Solutions Pvt Ltd\nGSTIN: 36AABCN8841K1Z5\nState: Telangana (36)\nStatus: Active.",
+      "bankAccountHolder": "Apex Global Trading LLC",
+      "bankName": "ICICI Bank",
+      "accountNumberLast4": "9910",
+      "routingOrIfsc": "ICIC0000041",
+      "bankProofProvided": true,
+      "bankProofText": "ICICI BANK - ACCOUNT VERIFICATION\nAccount Holder: Apex Global Trading LLC\nAccount Number Ending: 9910 | IFSC: ICIC0000041\nNote: Account registered under Apex Global Trading LLC; no reference to NovaTech Solutions.",
+      "complianceDocProvided": false,
+      "complianceDocText": ""
+    }
+  }

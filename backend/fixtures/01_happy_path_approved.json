@@ -1,0 +1,25 @@
+{
+    "_presetLabel": "01 · Happy Path (Approved)",
+    "_presetDescription": "Complete Indian SaaS vendor with valid GSTIN, matching bank beneficiary, and consistent tax & bank proof letters.",
+    "payload": {
+      "vendorId": "VND-1001",
+      "legalName": "CloudScale India Private Limited",
+      "dbaName": "CloudScale",
+      "country": "IN",
+      "address": "4th Floor, Prestige Tech Park, Outer Ring Road, Bengaluru, Karnataka 560103, India",
+      "contactName": "Rohan Mehta",
+      "contactEmail": "finance@cloudscale.in",
+      "expectedMonthlySpend": 18500,
+      "taxId": "29AABCU9603R1ZM",
+      "taxDocProvided": true,
+      "taxDocText": "GOVERNMENT OF INDIA - GST REGISTRATION CERTIFICATE\nLegal Name: CloudScale India Private Limited\nTrade Name: CloudScale\nGSTIN: 29AABCU9603R1ZM\nState: Karnataka (29)\nStatus: Active | Verified Registration.",
+      "bankAccountHolder": "CloudScale India Pvt Ltd",
+      "bankName": "HDFC Bank",
+      "accountNumberLast4": "7742",
+      "routingOrIfsc": "HDFC0000240",
+      "bankProofProvided": true,
+      "bankProofText": "HDFC BANK LIMITED - ACCOUNT CONFIRMATION LETTER\nThis is to certify that CloudScale India Pvt Ltd holds an active Corporate Current Account ending in 7742.\nIFSC Code: HDFC0000240 | Branch: Koramangala, Bengaluru.",
+      "complianceDocProvided": true,
+      "complianceDocText": "Signed Master Services Agreement & Anti-Bribery Compliance Declaration on file."
+    }
+  }

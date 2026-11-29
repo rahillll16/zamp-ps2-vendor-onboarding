@@ -1,0 +1,25 @@
+{
+    "_presetLabel": "03 · Tax Jurisdiction Conflict (Pending)",
+    "_presetDescription": "Vendor declares US entity in Delaware, but submits an Indian GSTIN and Maharashtra GST certificate.",
+    "payload": {
+      "vendorId": "VND-1003",
+      "legalName": "Meridian Data Labs Inc",
+      "dbaName": "Meridian Labs",
+      "country": "US",
+      "address": "1209 Orange Street, Wilmington, DE 19801, United States",
+      "contactName": "Sarah Jenkins",
+      "contactEmail": "accounts@meridiandatalabs.com",
+      "expectedMonthlySpend": 25000,
+      "taxId": "27AADCB2230M1Z2",
+      "taxDocProvided": true,
+      "taxDocText": "GOVERNMENT OF INDIA - GST REGISTRATION CERTIFICATE\nLegal Name: Meridian Data Labs India Pvt Ltd\nGSTIN: 27AADCB2230M1Z2\nJurisdiction: Mumbai, Maharashtra, India.",
+      "bankAccountHolder": "Meridian Data Labs Inc",
+      "bankName": "Silicon Valley Commercial Bank",
+      "accountNumberLast4": "5518",
+      "routingOrIfsc": "121140399",
+      "bankProofProvided": true,
+      "bankProofText": "BANK VERIFICATION LETTER\nAccount Holder: Meridian Data Labs Inc\nAccount Ending: 5518 | ABA Routing: 121140399\nStatus: Active USD Operating Account.",
+      "complianceDocProvided": true,
+      "complianceDocText": "Certificate of Incorporation (Delaware, USA) attached."
+    }
+  }

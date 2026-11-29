@@ -1,0 +1,26 @@
+{
+    "name": "zamp-ps2-backend",
+    "version": "1.0.0",
+    "type": "module",
+    "scripts": {
+        "dev": "node --watch src/index.js",
+        "start": "node src/index.js",
+        "test": "vitest run",
+        "test:watch": "vitest"
+    },
+    "dependencies": {
+        "@google/genai": "^0.14.0",
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.7",
+        "express": "^4.21.2",
+        "multer": "^1.4.5-lts.1",
+        "openai": "^4.82.0",
+        "pdf-parse": "^1.1.1",
+        "uuid": "^11.0.5",
+        "zamp-ps2-vendor-onboarding": "file:.."
+    },
+    "devDependencies": {
+        "supertest": "^7.0.0",
+        "vitest": "^3.0.4"
+    }
+}
