@@ -1,4 +1,4 @@
-# Zamp AI Solutions Analyst Case Study — PS-2: Vendor Onboarding Engine
+# Vendor Onboarding Engine
 
 An end-to-end, auditable **Vendor Onboarding Automation & Risk Triage Engine** built for **PS-2 (Operations)**. It ingests structured vendor submissions and real supporting documents (`.pdf` / `.txt`), runs a transparent 4-stage hybrid verification pipeline, and outputs an auditable **APPROVED**, **PENDING**, or **REJECTED** decision with ready-to-send downstream artifacts.
 
